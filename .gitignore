@@ -1,0 +1,77 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+.env
+*.local.pack.json
+/SmartSnap.pyw
+
+# Generated test/import packs and transient output
+test-pack-*/
+.tmp/
+.cache/
+coverage/
+*.log
+
+# Python helper caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Backup files
+*.bak
+*.bak_*
+*.bak-*
+*.orig
+*.swp
+ZmartZnap.pyw
+GitSink.bat
+
+# Local Koreograph output (may contain authorized but private data)
+/artifacts/koreograph-demo/
+
+# BEGIN GITSINK OVERLAY 9.1
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+node_modules/
+.next/cache/
+.turbo/
+.coverage
+.coverage.*
+htmlcov/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+!.env.*.sample
+!.env.*.template
+.DS_Store
+Thumbs.db
+Desktop.ini
+/GitSink.bat
+# END GITSINK OVERLAY 9.1
+
+# XKore repository boundaries — keep owner-only inputs out of Git.
+*.pack.local.json
+/data/*.local.json
+/data/theophile*.json
+/data/biblical-seed.json
+/config/active-reader.json
+/config/local-catalog.json
+/config/v11-reader.local.example.json
+/artifacts/
+/.kristal-integration-backup/
+/docs/upstream-snapshot/
+*.zip

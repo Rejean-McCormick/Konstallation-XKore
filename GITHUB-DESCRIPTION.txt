@@ -1,0 +1,1 @@
+Konstallation XKore is a local-first explorer for policy-scoped Kristal knowledge graphs. Navigate one to four cores, compare shared and exclusive neighbors, search multilingual catalogs, inspect documented relations and sources, and explore dense graphs with paginated projections.

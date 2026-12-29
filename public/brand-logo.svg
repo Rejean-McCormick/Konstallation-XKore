@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 209 92" role="img" aria-label="Konstallation XKore">
+  <rect x="59" y="0" width="92" height="92" rx="22" fill="#1e6864"/>
+  <g fill="none" stroke="#e2f2ef" stroke-width="2" opacity=".85">
+    <path d="M83 24 127 68M127 24 83 68M83 24H127V68H83Z"/>
+    <path d="M105 13V79M72 46H138" opacity=".27" stroke-dasharray="3 4"/>
+  </g>
+  <circle cx="83" cy="24" r="9" fill="#89B5FC" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="127" cy="24" r="9" fill="#C6B6FB" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="83" cy="68" r="9" fill="#67D5BA" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="127" cy="68" r="9" fill="#F3BA75" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="105" cy="46" r="6.5" fill="#ffffff"/>
+</svg>

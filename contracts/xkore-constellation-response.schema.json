@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:konstellation:schema:xkore-constellation-response:1.0",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "context", "cores", "nodes", "edges", "edgePage", "page", "counts", "membership", "relations", "relationTotal", "relationsTruncated"],
+  "properties": {
+    "schemaVersion": {"const": "xkore/1"},
+    "context": {"$ref": "urn:konstellation:schema:query-spec:0.2#/properties/context"},
+    "cores": {
+      "type": "array", "minItems": 1, "maxItems": 4,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "label", "description"],
+        "properties": {
+          "id": {"$ref":"#/$defs/id"}, "label": {"type":"string"},
+          "description":{"type":"string","maxLength":1000}
+        }
+      }
+    },
+    "nodes": {
+      "type":"array", "maxItems":32,
+      "items": {
+        "type":"object","additionalProperties":false,
+        "required":["id","label","coreIds","assertionCount"],
+        "properties":{
+          "id":{"$ref":"#/$defs/id"},"label":{"type":"string"},
+          "coreIds":{"type":"array","minItems":1,"maxItems":4,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+          "assertionCount":{"type":"integer","minimum":1}
+        }
+      }
+    },
+    "edges": {
+      "type":"array","maxItems":1024,
+      "items": {
+        "type":"object","additionalProperties":false,
+        "required":["from","to","relationId","label","assertionCount","assertionRefs","sourceRefs","evidenceTruncated"],
+        "properties":{
+          "from":{"$ref":"#/$defs/id"},"to":{"$ref":"#/$defs/id"},
+          "relationId":{"$ref":"#/$defs/id"},"label":{"type":"string"},
+          "assertionCount":{"type":"integer","minimum":1},
+          "assertionRefs":{"type":"array","minItems":1,"maxItems":32,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+          "sourceRefs":{"type":"array","maxItems":32,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+          "evidenceTruncated":{"type":"boolean"}
+        }
+      }
+    },
+    "edgePage":{
+      "type":"object","additionalProperties":false,
+      "required":["offset","limit","total","returned"],
+      "properties":{
+        "offset":{"$ref":"#/$defs/count"},
+        "limit":{"type":"integer","minimum":1,"maximum":1024},
+        "total":{"$ref":"#/$defs/count"},
+        "returned":{"type":"integer","minimum":0,"maximum":1024}
+      }
+    },
+    "page":{
+      "type":"object","additionalProperties":false,
+      "required":["offset","limit","total"],
+      "properties":{
+        "offset":{"$ref":"#/$defs/count"},"limit":{"type":"integer","minimum":1,"maximum":32},
+        "total":{"$ref":"#/$defs/count"}
+      }
+    },
+    "counts":{
+      "type":"object","additionalProperties":false,
+      "required":["all","shared","intersection","exclusive"],
+      "properties":{
+        "all":{"$ref":"#/$defs/count"},"shared":{"$ref":"#/$defs/count"},
+        "intersection":{"$ref":"#/$defs/count"},"exclusive":{"$ref":"#/$defs/count"}
+      }
+    },
+    "membership": {
+      "type": "array", "minItems": 1, "maxItems": 15, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["coreIds", "count"],
+        "properties": {
+          "coreIds": {"type":"array", "minItems":1, "maxItems":4, "uniqueItems":true, "items":{"$ref":"#/$defs/id"}},
+          "count": {"$ref":"#/$defs/count"}
+        }
+      }
+    },
+    "relationTotal": {"$ref":"#/$defs/count"},
+    "relationsTruncated": {"type":"boolean"},
+    "relations":{
+      "type":"array","maxItems":2048,
+      "items":{"type":"object","required":["id","label"],"additionalProperties":false,"properties":{
+        "id":{"$ref":"#/$defs/id"},"label":{"type":"string"}
+      }}
+    }
+  },
+  "$defs":{
+    "id":{"type":"string","minLength":1},
+    "count":{"type":"integer","minimum":0}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:konstellation:schema:xkore-entity-response:1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entity", "assertions", "sources", "page"],
+  "properties": {
+    "entity": {"type": "object"},
+    "assertions": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {"$ref": "urn:konstellation:schema:result-set:0.2#/properties/assertions/items"}
+    },
+    "sources": {"type": "array", "items": {"type": "object"}},
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["offset", "limit", "total", "returned"],
+      "properties": {
+        "offset": {"type": "integer", "minimum": 0},
+        "limit": {"type": "integer", "minimum": 1, "maximum": 50},
+        "total": {"type": "integer", "minimum": 0},
+        "returned": {"type": "integer", "minimum": 0, "maximum": 50}
+      }
+    }
+  }
+}

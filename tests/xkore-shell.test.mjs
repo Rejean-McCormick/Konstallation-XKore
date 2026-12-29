@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read = name => fs.readFileSync(new URL('../'+name,import.meta.url),'utf8');
+test('XKore has a standalone identity with a separate app identity and local port',()=>{
+ const pkg=JSON.parse(read('package.json'));
+ assert.equal(pkg.name,'konstallation-xkore');
+ assert.match(pkg.version,/alpha/);
+ assert.equal(pkg.private,true);
+ assert.match(read('src/pages/index.astro'),/Konstallation XKore/);
+ assert.match(read('Konstallation-XKore.cmd'),/-FullOnly -XKoreSmoke -FullPort 4331/);
+ assert.ok(read('scripts/DEMARRER-LECTURE-LOCALE.ps1').includes('/api/xkore/constellation'));
+ assert.ok(read('scripts/DEMARRER-LECTURE-LOCALE.ps1').includes('/api/xkore/entity'));
+ assert.match(read('server/config.mjs'),/env.PORT \|\| 4331/);
+ assert.match(read('server/index.mjs'),/case '\/api\/constellation': return send\(requestEngine.constellation/);
+ assert.match(read('server/index.mjs'),/case '\/api\/xkore\/constellation':/);
+ assert.match(read('scripts/DEMARRER-LECTURE-LOCALE.ps1'),/\/api\/xkore\/constellation/);
+ assert.match(read('scripts/DEMARRER-LECTURE-LOCALE.ps1'),/\/api\/xkore\/entity/);
+});
+test('scope-aware shell preserves native and MESH routes and the classic constellation',()=>{
+ const src=read('src/components/Explorer.svelte');
+ assert.match(src,/startXKoreFromBoot\(nextBoot,entityType\)/);
+ assert.match(src,/canExploreXKore\(boot\)/);
+ assert.match(src,/if\(xkoreOpen \|\| boot\?\.c1\?\.paged \|\| boot\?\.currentNative\)/);
+ assert.match(src,/!selectionRequired && !boot\?\.currentNative && !xkoreOpen\) await run\(\)/);
+ assert.match(src,/\{#if !xkoreOpen && !technicalView && !switchingKristal\}\{#key routedKristal\}<Astrolabe/);
+ assert.match(src,/<CurrentNativeView/);
+ assert.match(src,/meshPaged=\{true\}/);
+ assert.match(src,/<ConstellationView/);
+ assert.match(src,/<XKoreView/);
+ assert.match(src,/\{#key xkoreScopeKey\}/);
+ assert.match(src,/bind:coreIds=\{xkoreCoreIds\}/);
+ assert.match(src,/bind:activeCoreId=\{xkoreActiveCoreId\}/);
+ assert.match(src,/onExit=\{exitXKore\}/);
+ assert.match(src,/onSession=\{rememberXKoreSession\}/);
+ assert.match(src,/onSelect=\{onXKoreSelect\}/);
+ assert.match(src,/get\('xkore'\) === '0'/);
+});

@@ -1,0 +1,47 @@
+{
+  "name": "konstallation-xkore",
+  "version": "0.2.1-alpha.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "astro build",
+    "start": "node server/index.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run check:xkore && npm run test:regression && npm run docs:check",
+    "docs:check": "node scripts/check-docs.mjs",
+    "check:svelte-structure": "node scripts/check-svelte-structure.mjs",
+    "check:frontend-security": "node scripts/check-frontend-security.mjs",
+    "test:xkore:unit": "node --test tests/xkore-layout.test.mjs tests/xkore-projector.test.mjs tests/xkore-shell.test.mjs tests/xkore-session.test.mjs tests/xkore-scope.test.mjs tests/xkore-camera.test.mjs tests/xkore-search.test.mjs",
+    "test:xkore:integration": "node --test tests/xkore-engine.test.mjs",
+    "test:e2e:xkore": "playwright test --config playwright.xkore.config.mjs",
+    "check:xkore:source": "npm run test:xkore:unit && npm run check:svelte-structure && npm run check:frontend-security",
+    "check:xkore": "npm run check:xkore:source && npm run test:xkore:integration && npm run build && npm run test:e2e:xkore",
+    "test:regression": "node --test tests/brand-login-contract.test.mjs tests/c1-current-ui.test.mjs tests/i18n-v4.test.mjs tests/reader-presentation.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "9.0.1",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "astro": "7.3.5",
+    "hyparquet": "1.31.1",
+    "hyparquet-compressors": "1.1.2",
+    "svelte": "5.57.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@testing-library/svelte": "5.4.2",
+    "hyparquet-writer": "0.16.10",
+    "jsdom": "26.1.0",
+    "prettier": "3.9.9",
+    "prettier-plugin-svelte": "4.1.1",
+    "vitest": "5.0.2"
+  },
+  "volta": {
+    "node": "24.22.3"
+  },
+  "description": "Policy-scoped polycentric Kristal workspace with exact 1–4 core membership"
+}
