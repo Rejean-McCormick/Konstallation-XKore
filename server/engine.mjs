@@ -657,8 +657,15 @@ export class Engine {
       synthetic: this.pack.synthetic,
       ...(this.pack.integration?.adapter === 'kristal-local-v10' ? {
         readingNotice: {
-          heading: 'Lecture locale dérivée',
-          text: this.pack.integration.viewKind === 'derived-node-edge-graph'
+          heading: this.pack.integration.navigationSemantics === 'reference_topology_and_candidate_links'
+            ? 'Carte privée — références et liens candidats'
+            : this.pack.integration.navigationSemantics === 'single_native_candidate_entity_assertion_projection'
+              ? 'Graphe candidat privé — projection partielle' : 'Lecture locale dérivée',
+          text: this.pack.integration.navigationSemantics === 'reference_topology_and_candidate_links'
+            ? 'Cette carte décrit des références structurelles et des observations candidates. Pas de fusion des identités, de qualification scientifique ni de requête inter-Kristals qualifiée.'
+            : this.pack.integration.navigationSemantics === 'single_native_candidate_entity_assertion_projection'
+              ? 'Seules les relations natives candidates entre entités de cette vue sont explorées. Les valeurs littérales et les réserves ne sont pas présentées ici. Aucune admission canonique ni qualification scientifique.'
+            : this.pack.integration.viewKind === 'derived-node-edge-graph'
             ? 'Exploration d’un graphe dérivé non canonique. Les correspondances et assertions restent attribuées, non vérifiées comme vérités du domaine.'
             : 'Exploration structurelle des états et artefacts déclarés, sans qualification de leur contenu.'
         }

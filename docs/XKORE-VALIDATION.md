@@ -41,3 +41,21 @@ This is a development record, not permission to release private assets, claim a 
 ## GitHub source export check
 
 The scoped GitHub source export independently reran the focused checks: 56/56 XKore unit tests and 18/18 included inherited regression tests, no Svelte-structure or frontend-security findings, and 39 local documentation links across nine active documentation files checked without a broken link. The GitHub Wiki page links were also checked against its Markdown filenames. Engine integration, build, browser and private owner-runtime gates remain unverified. The GitHub export excludes the private legacy material; see [repository management](REPOSITORY.md).
+
+## Owner workstation resynchronization, 29–30 December 2026
+
+With local Node.js 24.22.3 and the installed dependencies, the workstation passed 60 XKore source tests, 4 Engine/HTTP integration tests and 18 inherited regression tests. The Astro/Svelte build completed. The Playwright webServer teardown stalled in the isolated Windows session. Both unchanged browser tests then passed with exit code zero using a separately managed synthetic loopback server. The resynchronization activation tests cover a verified replacement, a stale selector, a changed audit, a Manager refusal and a Light resource refusal.
+
+Light rebuilt and tested the current private generation with 1,121 sealed resources, 45 repositories, 127 Kristals, 77 graphs and 50 native views. The changed documentary surface was produced from the new committed source. The XKore audit passed all 762 ML6 scopes, including 462 graph scopes and 300 native scopes. It verified 180 raw artifacts and checked coverage of 88,558 graph assertions with zero omissions. The owner logs and generated manifests are kept outside Git. See the [resynchronization procedure](XKORE-RESYNC.md).
+
+After explicit activation and backup of the previous selector, `Konstallation-XKore.cmd --locale fr --no-open` passed the private catalog and graph/native bootstrap smoke tests in all six languages. The four-core projection, 15 membership groups and paged inspector passed in French. A separate private HTTP check verified the updated monetary view in six languages, with 17 documents and the first page of each of its 36 sealed artifacts. XKore-Diag N15 detected the stale selection before activation and passed on the new one.
+
+A separate `resync.py build` replay reached the audited candidate stage with the same SHA-256 for the Final ML6 inventory and the same read coverage. The reviewed first candidate is the active selection.
+
+## Facet light and supplied logo, 29 December 2026
+
+The Astro/Svelte build completed. The 60 XKore unit tests and 3 brand and login contract tests passed. The Svelte structure and frontend security checks reported no findings.
+
+Both existing Playwright scenarios passed with a separately managed synthetic loopback server. They covered the desktop four-core workspace and the mobile matrix-to-graph switch. Browser checks confirmed that the header logo and favicon served the exact supplied SVG bytes. At 1,440 px and 390 px, the document had no horizontal overflow. The measured text contrast was 5.56:1 in the footer and 5.28:1 in the mobile matrix headers.
+
+A separate local check confirmed the Facet styling in the authorized native reader and opened a registered artifact in its monospace view. It observed no horizontal overflow at 390 px. Screenshots and raw test logs are retained locally.

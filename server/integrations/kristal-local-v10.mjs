@@ -59,9 +59,13 @@ function bytesFor(root, relative, max=MAX_JSON, declared=null) {
   if(declared) check(digest(bytes)===declared.sha256,'Empreinte des octets différente de l’inventaire.');
   return bytes;
 }
-function jsonFor(root,relative,max=MAX_JSON,declared=null) {
+function jsonFor(root,relative,max=MAX_JSON,declared=null,expectedSha=null) {
   let data;
-  try { data=JSON.parse(bytesFor(root,relative,max,declared).toString('utf8')); }
+  try {
+    const bytes=bytesFor(root,relative,max,declared);
+    if(expectedSha!==null) check(digest(bytes)==='sha256:'+expectedSha,'Empreinte de la ressource dérivée différente de son manifeste.');
+    data=JSON.parse(bytes.toString('utf8'));
+  }
   catch(e) { if(e?.code) throw e; fail('KRISTAL_LOCAL_INVALID','Document JSON non conforme.',422); }
   return data;
 }
@@ -133,10 +137,14 @@ function graphReadModel(root, config) {
   check(isObject(cfg) && cfg.type==='node-edge-json/1' &&
     safeText(cfg.manifest) && safeText(cfg.nodes) && safeText(cfg.edges),
     'Profil de lecture dérivé non pris en charge.');
-  const manifest=jsonFor(root,cfg.manifest,128*1024);
+  const rawSha = v => typeof v==='string' && /^[a-f0-9]{64}$/.test(v);
+  check(cfg.manifestSha256===undefined || rawSha(cfg.manifestSha256),'Empreinte du manifeste dérivé invalide.');
+  const manifest=jsonFor(root,cfg.manifest,128*1024,null,cfg.manifestSha256??null);
   check(manifest.noncanonical===true && manifest.rebuildable===true &&
     isObject(manifest.canonical_input_sha256) && Object.keys(manifest.canonical_input_sha256).length<=64,
     'Le graphe doit être déclaré dérivé et reconstructible.');
+  const navigationSemantics=['reference_topology_and_candidate_links','single_native_candidate_entity_assertion_projection']
+    .includes(manifest.navigation_semantics)?manifest.navigation_semantics:null;
   for(const [file,expected] of Object.entries(manifest.canonical_input_sha256)){
     check(/^[a-f0-9]{64}$/.test(expected),'Empreinte du manifeste invalide.');
     const fd=checkedFile(root,file,64*1024*1024);
@@ -144,8 +152,15 @@ function graphReadModel(root, config) {
     check(digest(fs.readFileSync(fd.filename))==='sha256:'+expected,
       'Entrées canoniques modifiées : graphe dérivé potentiellement périmé.');
   }
-  const nodes=jsonFor(root,cfg.nodes,10*1024*1024);
-  const edges=jsonFor(root,cfg.edges,10*1024*1024);
+  // A generated read-only catalogue may pin its derived graph output bytes,
+  // separately from the authoritative inputs. Verify the exact bytes that we
+  // parse, not a second read of the file. Legacy manifests remain supported.
+  const outputs=manifest.derived_output_sha256;
+  if(outputs!==undefined) check(isObject(outputs) && cfg.nodes!==cfg.edges &&
+    Object.keys(outputs).length===2 && [cfg.nodes,cfg.edges].every(file=>
+      Object.hasOwn(outputs,file) && rawSha(outputs[file])), 'Empreintes de sortie dérivée invalides ou incomplètes.');
+  const nodes=jsonFor(root,cfg.nodes,10*1024*1024,null,outputs?.[cfg.nodes]??null);
+  const edges=jsonFor(root,cfg.edges,10*1024*1024,null,outputs?.[cfg.edges]??null);
   check(Array.isArray(nodes) && nodes.length<=100000 &&
     Array.isArray(edges) && edges.length<=200000,'Graphe JSON invalide ou trop volumineux.');
   if(isObject(manifest.counts)) check(manifest.counts.nodes===nodes.length && manifest.counts.edges===edges.length,
@@ -153,7 +168,11 @@ function graphReadModel(root, config) {
   const nodeIds=new Set();
   for(const n of nodes){
     check(isObject(n) && safeText(n.id,1024) && safeText(n.label,300) &&
-      safeText(n.kind,128) && !nodeIds.has(n.id), 'Nœud de lecture invalide.');
+      safeText(n.kind,128) && !nodeIds.has(n.id) &&
+      (n.aliases===undefined || (Array.isArray(n.aliases) && n.aliases.length<=16 &&
+        n.aliases.every(a=>safeText(a,1024)))) &&
+      (n.navigationTarget===undefined || (typeof n.navigationTarget==='string' &&
+        /^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$/.test(n.navigationTarget))), 'Nœud de lecture invalide.');
     nodeIds.add(n.id);
   }
   const edgeIds=new Set();
@@ -181,7 +200,7 @@ function graphReadModel(root, config) {
   const knownPredicates=new Set(edges.map(e=>e.predicate));
   for(const [predicate,label] of Object.entries(presentation.predicateLabels || {}))
     check(knownPredicates.has(predicate) && safeText(label,80),'Libellé de relation invalide.');
-  return {manifest,nodes,edges,manifestPath:cfg.manifest,presentation};
+  return {manifest,nodes,edges,manifestPath:cfg.manifest,presentation,navigationSemantics};
 }
 const relation=(id,label,domain,range='string',valueKind='string')=>({id,label:{fr:label,en:label},domain,range,valueKind,operators:['exists','in','none_of']});
 const defaultPolicy=()=>({id:'view:local-v9-derived',label:'Local v10 / état v9, lecture dérivée',
@@ -300,6 +319,10 @@ export function loadLocalV10(config,base) {
     for(const n of graph.nodes){
       const eid=id('v9node',n.id);
       entities.push({id:eid,type:typeForKind(n.kind),label:readableNodeLabel(n.label,n.kind),
+        // The original identity and attested labels are searchable aliases,
+        // not a key for merging nodes or granting access.
+        aliases:[...new Set([n.id,n.label,...(n.aliases||[])])],
+        ...(graph.navigationSemantics&&n.navigationTarget?{navigationTarget:n.navigationTarget}:{}),
         description:typeof n.description === 'string' && n.description.length <= 500 ? n.description :
           `Élément de la projection locale · ${graphTypeLabels[typeForKind(n.kind)]}.`,
         upstreamRef:n.id,originalKind:n.kind});
@@ -318,13 +341,16 @@ export function loadLocalV10(config,base) {
   }
   return {
     schemaVersion:'0.3',synthetic:false,title:`Kristal local v10 · ${title}`,
-    description:graph ? 'Vue locale de graphe dérivé et de membres v9, sans altérer le Kristal.' :
+    description:graph?.navigationSemantics==='reference_topology_and_candidate_links' ? 'Carte privée des références structurelles et liens candidats, sans fusion des identités ni qualification scientifique.' :
+      graph?.navigationSemantics==='single_native_candidate_entity_assertion_projection' ? 'Projection privée des assertions natives candidates de type entité vers entité, pas une vue exhaustive ni une qualification scientifique.' :
+      graph ? 'Vue locale de graphe dérivé et de membres v9, sans altérer le Kristal.' :
       'Vue structurelle locale des membres v9. Pas de décodeur sémantique universel implicite.',
     registry:{schemaVersion:'0.2',registryRef:'konstellation:local-v10-reader-0.1',
       entityTypes:graph?[...orderedGraphTypes,'v9_state','v9_artifact']:['v9_state','v9_artifact'],relations:registry},
     entities,assertions,sources:[source],policies:[defaultPolicy()],
     integration:{adapter:'kristal-local-v10',
       presentation:{typeLabels:graph?graphTypeLabels:{},featuredTypes},viewKind:graph?'derived-node-edge-graph':'v9-declared-topology',
+      ...(graph?.navigationSemantics?{navigationSemantics:graph.navigationSemantics}:{}),
       stateRef:state.state_ref,declaredStateCommitment:state.logical_commitment,
       checks:{stateShapeChecked:true,canonicalCommitmentVerified:false,verifiedStatePath:statePath,
         canonicalInputsMatched:Boolean(graph),derivedGraphRebuildVerified:false,discoveryStatus:discovery.status},

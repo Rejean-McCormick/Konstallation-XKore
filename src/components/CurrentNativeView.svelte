@@ -61,12 +61,136 @@
   {/if}
 </section>
 <style>
-.native-panel{padding:1.25rem;border:1px solid #dce1d5;border-radius:.8rem;margin:1rem 0;overflow-wrap:anywhere;background:var(--paper,#fff)}
-.native-panel ul{list-style:none;display:grid;gap:.55rem;padding:0}
-.native-panel li{display:grid;gap:.2rem}
-.native-panel li button{text-align:left;white-space:normal}
-.native-panel input{width:100%;max-width:42rem;padding:.7rem;border:1px solid #c6cebf;border-radius:.35rem}
-.native-panel pre{overflow:auto;max-height:36rem;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7f2;padding:1rem;font-size:.83rem}
-.native-paging{display:flex;gap:1rem;align-items:center;justify-content:space-between}
-.native-panel article{border-bottom:1px solid #dce1d5;padding:.55rem 0}
+  .native-panel {
+    min-width: 0;
+    margin-block: 1rem;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border: 1px solid var(--facet-line);
+    border-radius: var(--facet-radius);
+    background: var(--facet-surface);
+    box-shadow: var(--facet-shadow);
+    color: var(--facet-text);
+    overflow-wrap: anywhere;
+  }
+
+  .native-panel h2 {
+    margin-block-end: .375rem;
+    font: 600 1.375rem/1.25 var(--facet-font-ui);
+    letter-spacing: -.02em;
+  }
+
+  .native-panel h3 {
+    margin-block-end: .25rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .native-panel small,
+  .native-panel .subtle {
+    color: var(--facet-muted);
+    font-size: .875rem;
+  }
+
+  .native-panel input,
+  .native-panel .button {
+    min-height: 44px;
+    padding: .5rem .75rem;
+    border: 1px solid var(--facet-control-line);
+    border-radius: var(--facet-control-radius);
+    background: var(--facet-surface);
+    color: var(--facet-text);
+  }
+
+  .native-panel input {
+    width: min(100%, 42rem);
+  }
+
+  .native-panel input::placeholder {
+    color: var(--facet-muted);
+    opacity: 1;
+  }
+
+  .native-panel .button:hover:not(:disabled) {
+    background: var(--facet-raised);
+  }
+
+  .native-panel .button[aria-pressed='true'] {
+    border-color: var(--facet-brand);
+    background: var(--facet-selection);
+    color: var(--facet-brand);
+    font-weight: 600;
+  }
+
+  .native-panel :is(input, button, pre, summary):focus-visible {
+    outline: 2px solid var(--facet-focus);
+    outline-offset: 2px;
+  }
+
+  .native-panel ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+    gap: .75rem;
+    margin-block: .75rem 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .native-panel li {
+    display: grid;
+    align-content: start;
+    gap: .25rem;
+    min-width: 0;
+  }
+
+  .native-panel li button {
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .native-panel li small {
+    padding-inline: .125rem;
+  }
+
+  .native-panel pre {
+    max-height: 36rem;
+    overflow: auto;
+    padding: 1rem;
+    border: 1px solid var(--facet-line);
+    border-radius: var(--facet-control-radius);
+    background: var(--facet-canvas);
+    font: .875rem/1.6 var(--facet-font-mono);
+    white-space: pre-wrap;
+  }
+
+  .native-paging {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .native-panel details {
+    margin-block-start: 1rem;
+    border-block-start: 1px solid var(--facet-line);
+  }
+
+  .native-panel summary {
+    align-content: center;
+    min-height: 44px;
+    color: var(--facet-brand);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .native-panel article {
+    padding-block: .75rem;
+    border-block-end: 1px solid var(--facet-line);
+  }
+
+  .native-panel [role='alert'] {
+    color: var(--facet-danger);
+  }
 </style>

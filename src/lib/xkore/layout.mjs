@@ -437,7 +437,7 @@ function directRoute(a, b, aIndex, bIndex, obstacles, twin) {
   return clear(a, b) ? [a, b] : null;
 }
 
-function clipEnds(path) {
+function clipEnds(path, hasStartArrow) {
   const result = path.map(({ x, y }) => ({ x, y }));
   const last = result.length - 1;
   const toward = (p, q, offset) => {
@@ -447,11 +447,40 @@ function clipEnds(path) {
     const scale = Math.min(offset, d * 0.95) / (d || 1);
     return { x: p.x + (q.x - p.x) * scale, y: p.y + (q.y - p.y) * scale };
   };
-  const startOffset = path[0].r + 4, endOffset = path[last].r + 8;
+  const startOffset = path[0].r + (hasStartArrow ? 8 : 4), endOffset = path[last].r + 8;
   const scale = last === 1 ? Math.min(1, distance(path[0], path[last]) * 0.95 / (startOffset + endOffset)) : 1;
   result[0] = toward(path[0], path[1], startOffset * scale);
   result[last] = toward(path[last], path[last - 1], endOffset * scale);
   return result;
+}
+
+const interpolate = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+
+function roundedPath(points, obstacles) {
+  const coords = ({ x, y }) => `${x.toFixed(3)} ${y.toFixed(3)}`;
+  const commands = [`M ${coords(points[0])}`];
+  for (let i = 1; i < points.length - 1; i++) {
+    const before = points[i - 1], corner = points[i], after = points[i + 1];
+    const incoming = distance(before, corner), outgoing = distance(corner, after);
+    const trim = Math.min(16, incoming / 3, outgoing / 3);
+    let bend = `L ${coords(corner)}`;
+    for (const amount of [trim, trim / 2, trim / 4]) {
+      if (amount < 0.5) break;
+      const start = interpolate(corner, before, amount / incoming);
+      const end = interpolate(corner, after, amount / outgoing);
+      // Four chords bound a quadratic to within trim / 32 per axis.
+      // The obstacles include that error and the stroke radius.
+      const curve = [start, ...[0.25, 0.5, 0.75].map((t) =>
+        interpolate(interpolate(start, corner, t), interpolate(corner, end, t), t)), end];
+      if (curve.slice(1).every((p, j) => clearSegment(curve[j], p, obstacles))) {
+        bend = `L ${coords(start)} Q ${coords(corner)} ${coords(end)}`;
+        break;
+      }
+    }
+    commands.push(bend);
+  }
+  commands.push(`L ${coords(points.at(-1))}`);
+  return commands.join(' ');
 }
 
 // A reciprocal pair may use the same corners when the shortest paths are
@@ -555,6 +584,8 @@ export function routeXKoreLinks(layout, edges) {
   }
   const obstacles = points.map((p) => expandBounds(p.bounds, ROUTE_CLEARANCE));
   const laneObstacles = points.map((p) => expandBounds(p.bounds, 1.2));
+  const curveClearance = 1.4; // 0.8 stroke radius, 0.5 chord error, and coordinate rounding
+  const curveObstacles = points.map((p) => expandBounds(p.bounds, curveClearance));
   const cache = { connectors: new Map(), searches: new Map() };
   let graph;
   const routes = [...groups.values()].sort((a, b) => cmp(a.key, b.key)).map((group) => {
@@ -599,8 +630,13 @@ export function routeXKoreLinks(layout, edges) {
     }
   }
   return routes.map(({centrePath, aIndex, bIndex, ...route}) => {
-    const pathPoints = clipEnds(centrePath);
-    const path = pathPoints.map((p, i) => `${i ? 'L' : 'M'} ${p.x.toFixed(3)} ${p.y.toFixed(3)}`).join(' ');
+    const pathPoints = clipEnds(centrePath, route.coincident);
+    const bendObstacles = pathPoints.length > 2 ? [
+      ...curveObstacles.filter((_, i) => i !== aIndex && i !== bIndex),
+      expandBounds(endpointLabelBounds(points[aIndex]), curveClearance),
+      expandBounds(endpointLabelBounds(points[bIndex]), curveClearance),
+    ] : [];
+    const path = roundedPath(pathPoints, bendObstacles);
     return {...route, path, points:pathPoints, reverseLabel: byKey.get(route.reverseKey)?.label ?? null};
   });
 }

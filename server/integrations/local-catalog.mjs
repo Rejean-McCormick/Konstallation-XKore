@@ -58,6 +58,8 @@ export function loadLocalCatalog(config,base,kristal) {
     fail('KRISTAL_NOT_FOUND','Kristal non sélectionné ou non autorisé.',422);
   return loadLocalV10(configured(config,root,kristal),base);
 }
-export function loadNeutralCatalog(base) {
-  return JSON.parse(fs.readFileSync(path.resolve(base,'../data/neutral.pack.json'),'utf8'));
+export function loadNeutralCatalog() {
+  // The neutral pack belongs to this application, not the operator's private
+  // catalogue/config directory. Keep private runtime inputs outside source.
+  return JSON.parse(fs.readFileSync(new URL('../../data/neutral.pack.json',import.meta.url),'utf8'));
 }

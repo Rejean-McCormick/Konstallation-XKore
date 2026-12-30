@@ -13,12 +13,13 @@ Konstallation XKore is a polycentric knowledge graph explorer derived from Konst
 - Camera pan, zoom and focus; explicit reciprocal links and visible routing fallbacks.
 - Paged inspection of assertions and their associated sources.
 - English, French, Spanish, Italian, Finnish and German UI languages.
+- Facet light styling across the Explorer, graph, matrix and native reader, with the owner-supplied logo in the header and favicon. [Visual implementation](docs/ai/xkore/ARCHITECTURE.md#visual-identity)
 
 ## Status
 
 XKore is an independent development fork, not a rewrite or a migration of Kristal data. The 0.2.1 update adds indexed search, independent edge pagination, physical-scale camera controls and a paged evidence inspector.
 
-The last local check passed **56 XKore unit tests and 18 relevant inherited tests**. Engine/HTTP integration, the Astro/Svelte build, Playwright and the owner's private federation require further validation. See [validation](docs/XKORE-VALIDATION.md).
+Owner workstation checks covered the source tests, Engine/HTTP integration, the Astro/Svelte build, synthetic Playwright and the private ML6 audit. See the [dated validation results](docs/XKORE-VALIDATION.md).
 
 ## Quick start: synthetic demo
 
@@ -48,7 +49,9 @@ This mode requires the owner's verified current Kristal Manager generation, comp
    ```
 3. The launcher verifies the selected generation and reader routes, then performs an XKore four-core and evidence-page smoke check in the selected language. It does not rebuild the Manager generation, publish it, change the canon or start Light.
 
-XKore runs on port 4331, separate from Full (4321) and Light (65356). An occupied port is refused. This launch path must be validated on the owner workstation.
+XKore runs on port 4331, separate from Full (4321) and Light (65356). An occupied port is refused.
+
+Use XKore-Diag N15 to check live committed federation integrity. If the selected registry is stale, follow the [private federation resynchronization guide](docs/XKORE-RESYNC.md).
 
 ## Exploration workflow
 

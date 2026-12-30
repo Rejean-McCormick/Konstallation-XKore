@@ -2,6 +2,12 @@
 
 This log describes the independent development application, not the older Konstellation release line.
 
+## Unreleased
+
+- Applied Facet light to the Explorer shell, graph, matrix, inspector and native reader.
+- Installed the supplied kOA SVG as the application emblem and favicon.
+- Added an owner-authorized resynchronization workflow that builds, audits and explicitly activates a private generation.
+
 ## 0.2.1-alpha.1
 
 - Indexed, localized and Unicode-aware entity search, exact IDs and local background search for larger catalogs.

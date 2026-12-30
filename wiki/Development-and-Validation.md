@@ -27,9 +27,9 @@ The commands below require Node compatible with the declared engine; integration
 
 Use synthetic fixtures for normal development. Owner-only verification of the active generation, private routing, and languages is separate.
 
-## 0.2.1-alpha.1 validation status
+## 0.2.1-alpha.1 validation records
 
-As recorded on 29 December 2026:
+The initial development environment reported the following results on 29 December 2026:
 
 | Check | Record |
 | --- | --- |
@@ -42,7 +42,7 @@ As recorded on 29 December 2026:
 | Playwright browser suite | Not run; toolchain and build unavailable |
 | Real private Kristals, six languages and Windows launcher | Not qualified in the development environment |
 
-This records specific development checks, not a guarantee of behavior under another checkout or environment. Do not report unexecuted checks as passing.
+On the owner workstation, Engine/HTTP integration, the Astro/Svelte build and the synthetic browser tests subsequently passed. For the Facet update, the dedicated branding checks and both desktop and mobile browser cases passed. See the repository's `docs/XKORE-VALIDATION.md` for the dated results and environment details.
 
 Synthetic Node measurements on a 25,000-entity catalogue reduced exact-ID search from approximately 177 ms to 0.04 ms; index construction was observed at around 455 ms. This measures a particular fixture, not a production benchmark. The worker protocol was tested independently, not in a compiled browser. A dense 1,026-group fixture exercised relation paging without duplicate or omitted groups. Private data performance and end-to-end browser measurements remain to be established.
 

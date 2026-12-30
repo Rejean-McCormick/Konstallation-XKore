@@ -177,6 +177,25 @@ function hitsThirdParty(layout, from, to, path) {
     p.id !== from && p.id !== to && path.slice(1).some((end, i) => entersRect(path[i], end, p.bounds)));
 }
 
+function sampleSvgPath(path) {
+  const points = [];
+  for (const segment of path.split(/ (?=[LQ] )/)) {
+    const [command, ...coords] = segment.split(' ');
+    const [x, y, endX, endY] = coords.map(Number);
+    if (command !== 'Q') {
+      points.push({ x, y });
+      continue;
+    }
+    const start = points.at(-1);
+    for (let step = 1; step <= 20; step++) {
+      const t = step / 20, u = 1 - t;
+      points.push({ x: u * u * start.x + 2 * u * t * x + t * t * endX,
+        y: u * u * start.y + 2 * u * t * y + t * t * endY });
+    }
+  }
+  return points;
+}
+
 test('route preserves directed predicates and routes an actual edge around a central satellite', () => {
   const layout = layoutXKore(allCores.slice(0, 2), [node('middle', ['a', 'b'])]);
   const original = [
@@ -199,7 +218,8 @@ test('route preserves directed predicates and routes an actual edge around a cen
     assert.match(link.path, /^M -?\d/);
     const from = layout.cores.find((p) => p.id === link.from);
     const to = layout.cores.find((p) => p.id === link.to);
-    assert.ok(Math.abs(Math.hypot(link.points[0].x - from.x, link.points[0].y - from.y) - (from.r + 4)) < 1e-6);
+    const startGap = link.coincident ? 8 : 4;
+    assert.ok(Math.abs(Math.hypot(link.points[0].x - from.x, link.points[0].y - from.y) - (from.r + startGap)) < 1e-6);
     const last = link.points.at(-1);
     assert.ok(Math.abs(Math.hypot(last.x - to.x, last.y - to.y) - (to.r + 8)) < 1e-6);
   }
@@ -228,6 +248,9 @@ test('dense 128-link synthetic comparison: obstacle routing reduces third-party 
   assert.ok(before > 0);
   assert.equal(after, 0);
   assert.ok(links.every((l) => !l.blocked), 'fixture has a clear route for every edge');
+  assert.ok(links.some(({ path }) => path.includes(' Q ')), 'detours are visibly rounded');
+  assert.ok(links.every(({ from, to, path }) => !hitsThirdParty(layout, from, to, sampleSvgPath(path))),
+    'rendered curves avoid third-party footprints');
   assert.throws(() => routeXKoreLinks(layout, Array(1025).fill(edges[0])), /bounded/);
 });
 
@@ -254,7 +277,7 @@ test('dense reciprocal detours use disjoint validated lanes or one explicitly sh
     assert.deepEqual(link.predicates,[edges.find(e=>e.from===link.from&&e.to===link.to)]);
     if (link.coincident) {
       assert.ok(link.sharedPrimary!==reverse.sharedPrimary);
-      assert.deepEqual(link.points.slice(1,-1),reverse.points.slice(1,-1).reverse());
+      assert.deepEqual(link.points,[...reverse.points].reverse());
     } else {
       assert.ok(!link.sharedPrimary);
       assert.notDeepEqual(link.points.slice(1,-1),reverse.points.slice(1,-1).reverse());

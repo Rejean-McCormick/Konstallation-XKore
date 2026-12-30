@@ -10,7 +10,10 @@
 | Any change or review | [Root AGENTS.md](../../../AGENTS.md) |
 | Understand the product | [README](../../../README.md), [XKore architecture](../../XKORE.md) |
 | Understand ownership, identity and runtime boundaries | [Architecture and invariants](ARCHITECTURE.md) |
+| Work on the logo, Facet theme or graph presentation | [Visual identity](ARCHITECTURE.md#visual-identity), [Change management and testing](CHANGE_MANAGEMENT.md) |
 | Run or inspect a local instance | [Operations and diagnosis](OPERATIONS.md) |
+| Rebuild after committed federation drift with owner authorization | [Private federation resynchronization](../../XKORE-RESYNC.md) |
+| Work on a private EncyKlopedia navigation profile | [EncyKlopedia private reference navigation](ENCYK_PRIVATE_NAVIGATION.md) |
 | Design, edit, test, review or hand off | [Change management and testing](CHANGE_MANAGEMENT.md) |
 | Prepare source for GitHub or a release | [Privacy and publication](PRIVACY_AND_RELEASE.md) |
 | State what is verified | [Validation record](../../XKORE-VALIDATION.md) |

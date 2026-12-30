@@ -1221,7 +1221,7 @@
 <div class="app-shell">
   <header class="topbar">
     <div class="brand">
-      <a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label={locale === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'} title={locale === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'}><img src="/brand-logo.svg" alt="" class="brand-logo" aria-hidden="true" /></a>
+      <a class="brand-emblem" href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label={locale === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'} title={locale === 'fr' ? 'Ouvrir Wormhole' : 'Open Wormhole'}><img src="/brand-logo.svg" width="209" height="92" alt="" class="brand-logo" aria-hidden="true" /></a>
       <a href="/">Konstallation <span class="xkore-wordmark">XKore</span><small>{ui(locale,'brandTagline')}</small></a>
     </div>
     <nav aria-label="Navigation principale">
@@ -1333,7 +1333,7 @@
             on:click={() => (notice = '')}>×</button
           >
         </div>{/if}
-      {#if xkoreOpen && boot.readingNotice}<details class="xkore-reading-notice"><summary>{boot.readingNotice.heading}</summary><p>{boot.readingNotice.text}</p></details>{/if}
+      {#if xkoreOpen && boot.readingNotice}<details class="xkore-reading-notice" open={boot.capabilities?.packAdapter==='kristal-local-v10'}><summary>{boot.readingNotice.heading}</summary><p>{boot.readingNotice.text}</p></details>{/if}
       {#if showSource}<section class="utility-panel">
           <div>
             <h2>{ui(locale,'aboutCorpusTitle')}</h2>
@@ -1873,6 +1873,11 @@
               <div class="entity-avatar large">{(labelMap[selected] || '?').slice(0, 1)}</div>
               <h2 class:lexical-fallback={c1Private&&isEnglishFallback(labelMap[selected],locale)}>{labelMap[selected]}</h2>
               {#if currentMode}<p>{entityMap[selected]?.c1Presentation?.definition||''}</p><details><summary>{currentCopy.proof}</summary><pre>{JSON.stringify(entityMap[selected]?.c1Presentation,null,2)}</pre></details>{:else if c1Private}<details><summary>IDs · KQ / Q</summary><p>{entityMap[selected]?.description}</p></details>{:else}<p>{entityMap[selected]?.description}</p>{/if}
+              {#if kristalSelectable && entityMap[selected]?.navigationTarget && entityMap[selected].navigationTarget !== kristal && kristals.some(item=> item.id===entityMap[selected].navigationTarget && item.available)}
+                <button class="button primary" disabled={switchingKristal||busy} on:click={()=>changeKristal(entityMap[selected].navigationTarget)}>
+                  {locale==='fr'?'Ouvrir cette vue':'Open this view'} →
+                </button>
+              {/if}
             </div>
             {#if !xkoreOpen && c1Private && !currentMode && detail && !detailBusy && query?.context && /^KQ[1-9][0-9]*$/.test(selected||'')}
               {#key JSON.stringify([kristal,locale,selected,query.context])}<KnowledgeCard {locale} lookup={(signal)=>api('c1/knowledge',{id:selected,context:query.context},signal)}/>{/key}
@@ -1929,6 +1934,7 @@
                     <summary>{ui(locale,'provenanceDetails')}</summary>
                     {#if a.payload.originalPredicate}<p>{ui(locale,'sourceProperty')} : <code>{a.payload.originalPredicate}</code></p>{/if}
                     {#if a.payload.sourceEdgeId}<p>{ui(locale,'sourceRelation')} : <code>{a.payload.sourceEdgeId}</code></p>{/if}
+                    {#if a.payload.originalEvidence!=null}<details><summary>{xkoreCopy.proof} · {ui(locale,'sourceRelation')}</summary><pre>{JSON.stringify(a.payload.originalEvidence,null,2)}</pre></details>{/if}
                     <p>{ui(locale,'authority')} : {readableStatus(a.payload.authority)}</p>
                     {#if a.payload.scope}<dl class="detail-list scope-list">
                         {#each Object.entries(a.payload.scope) as [key, value]}<div><dt>{scopeLabels[key] || key.replaceAll('_', ' ')}</dt><dd>{readableStatus(value)}</dd></div>{/each}

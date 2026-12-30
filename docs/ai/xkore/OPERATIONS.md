@@ -38,6 +38,8 @@ npm run build
 
 The launcher uses the inherited read-only selected-generation verification, opens port 4331 and adds a four-core/15-group projection and inspector-page smoke test in the chosen locale. It does not authorize a generation rebuild, component upgrade, write to the Manager or publication. Stop if the manifest, audit seal, registry verification, launch prerequisites or port check fail. Do not terminate another service automatically.
 
+Use XKore-Diag N15 for a pre-start check of the selected registry against live committed clone state. On committed drift, an owner-authorized operator can use the [resynchronization runbook](../../XKORE-RESYNC.md) to rebuild through Light's owner tools, audit the resulting reader and explicitly activate the candidate. Use the current verified capture when one already exists. Keep the generated evidence and pointer backup local.
+
 ## Calling the read-only API
 
 Use the existing [contract schemas](../../../contracts/). Never send a guessed filesystem path, made-up dataset ID, secret or previously cached context. Discover the authorized catalogue with `GET /api/kristals`, select a returned dataset/locale appropriate to the runtime, and request `GET /api/bootstrap`. Preserve the real authorized routing headers (such as `X-Konstellation-Kristal: <dataset>:<locale>` when applicable) and principal credentials, without writing management logs containing the credential values.

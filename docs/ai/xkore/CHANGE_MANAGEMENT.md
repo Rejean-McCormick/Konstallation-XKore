@@ -23,6 +23,8 @@ Avoid changes across unrelated layers. Preserve the upstream source history and 
 | Search and worker protocol | `node --test tests/xkore-search.test.mjs` |
 | Directed layout and viewport | `node --test tests/xkore-layout.test.mjs tests/xkore-camera.test.mjs` |
 | User-facing interactions | `npm run build`, then `npm run test:e2e:xkore` with the isolated synthetic server. |
+| Logo and Facet styling | Run `node --test tests/brand-login-contract.test.mjs`, rebuild, and run the desktop graph and mobile matrix browser cases. Compare the served logo and favicon with the supplied asset. Review text contrast, visible focus and overflow on representative desktop and mobile widths. |
+| Current federation resynchronization | Run `python -B -m unittest discover -s tests -p test_current_resync.py -v` and the owner-authorized stages in the [resynchronization runbook](../../XKORE-RESYNC.md). Preserve the candidate logs and independent post-activation HTTP results. |
 
 For a new bug, first build a small synthetic regression reproducing it; then apply the narrow fix and verify test behavior. Add counterexamples as needed: duplicate/unauthorized IDs, all exact subsets and zero buckets, reciprocal predicates, short pages, offset shifts, context/scope change, stale response, worker failure and malformed requests.
 
@@ -37,7 +39,7 @@ For a new bug, first build a small synthetic regression reproducing it; then app
 
 Run the smallest sufficient gate first; do not trigger unrelated legacy imports, network access, diagnostics, deployment or generation scripts just to achieve green tests. If dependencies or tools are missing, record the gate as **blocked**, not passed or failed. Do not infer a build from JavaScript syntax checks or a rendered browser from source tests.
 
-As of 0.2.1-alpha.1, the dated [validation record](../../XKORE-VALIDATION.md) reports 56 XKore autonomous tests and 18 selected inherited tests passed, with integration/build/browser gates blocked in the source environment. This is historical development evidence; rerun appropriate gates for the actual revision, and retain separate results.
+The dated [validation record](../../XKORE-VALIDATION.md) covers the early source environment, the owner workstation resynchronization and the Facet visual checks. Re-run the appropriate gates for the actual revision and record the environment for each result.
 
 ## Review requirements
 

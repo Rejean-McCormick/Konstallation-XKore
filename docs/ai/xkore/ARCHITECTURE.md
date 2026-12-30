@@ -6,6 +6,7 @@
 |---|---|---|
 | Shell | [Explorer.svelte](../../../src/components/Explorer.svelte) | Bootstrap, scope choice, XKore/legacy view boundary, session ownership and inspector. |
 | Workspace | [XKoreView.svelte](../../../src/components/XKoreView.svelte) | Core selection, derived projection, matrix/graph views, independent relation pagination and input handling. |
+| Native reader | [CurrentNativeView.svelte](../../../src/components/CurrentNativeView.svelte) | Artifact selection, native document inventory and paged reading. |
 | Scope | [scope.mjs](../../../src/lib/xkore/scope.mjs) | Client eligibility and scope identity; not an authorization substitute. |
 | Session | [session.mjs](../../../src/lib/xkore/session.mjs) | Immutable navigation choices, four stable slots, history/undo, filter and page transitions. |
 | Search | [search.mjs](../../../src/lib/xkore/search.mjs), [search-worker.mjs](../../../src/lib/xkore/search-worker.mjs) | Search current authorized inventory by ID, displayed/raw name or alias; worker returns only matching IDs. |
@@ -31,6 +32,12 @@ Approved generation and catalogue (Manager, read only)
                   |
      exact counts, bounded pages, witnesses
 ```
+
+## Visual identity
+
+The Explorer entry adopts the light palette and component geometry from the selected kOA Facet 0.8.0 reference. [index.astro](../../../src/pages/index.astro) imports the generated [kOA design tokens](../../../src/styles/koa-facet-tokens.css) and the scoped [XKore theme](../../../src/styles/xkore-facet.css). For future design changes, update the token snapshot from the owner-reviewed source and put XKore-specific layout rules in the theme or the affected component.
+
+The owner-supplied `logo_k.svg` is stored byte for byte as [brand-logo.svg](../../../public/brand-logo.svg) and served as the emblem and favicon. Preserve its SVG proportions and teal pigment. The workspace uses neutral opaque surfaces, a plain graph canvas and restrained teal actions. Preserve the A–D slot identities and their letter cues, the directional markers and the keyboard path between the graph, matrix and inspector. Check the [visual validation steps](CHANGE_MANAGEMENT.md#tests-by-change) when changing those surfaces.
 
 ## Semantic invariants
 

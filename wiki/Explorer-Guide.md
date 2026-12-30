@@ -1,5 +1,7 @@
 # Explorer Guide
 
+The Explorer, graph, matrix and native document reader use Facet light with the kOA emblem. The graph keeps its A–D letter cues across core selection and comparison.
+
 ## Set your focal points
 
 1. Open an authorized Kristal that exposes a complete compatible graph.

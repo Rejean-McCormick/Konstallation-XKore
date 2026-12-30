@@ -20,8 +20,9 @@
 
 ## Current management guides
 
-- [Architecture and invariants](docs/ai/xkore/ARCHITECTURE.md) — source/component map, API boundaries, state/cache.
+- [Architecture and invariants](docs/ai/xkore/ARCHITECTURE.md) — source/component map, visual identity, API boundaries, state and cache.
 - [Operations and diagnosis](docs/ai/xkore/OPERATIONS.md) — startup, read-only API examples, profile and error handling.
+- [Private federation resynchronization](docs/XKORE-RESYNC.md) — separate owner-authorized workflow for committed drift and audited activation.
 - [Change management and testing](docs/ai/xkore/CHANGE_MANAGEMENT.md) — plan, review, validation gates, evidence and handoff.
 - [Privacy and publication](docs/ai/xkore/PRIVACY_AND_RELEASE.md) — source-review boundaries, status/approval rules.
 

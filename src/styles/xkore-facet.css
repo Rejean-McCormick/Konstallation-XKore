@@ -1,0 +1,310 @@
+/* Facet 0.8.0 light, using the selected kOA design snapshot's generated tokens. */
+:root.xkore-facet {
+  --facet-canvas: var(--koa-canvas);
+  --facet-surface: var(--koa-surface);
+  --facet-raised: var(--koa-raised);
+  --facet-text: var(--koa-text);
+  --facet-muted: var(--koa-muted);
+  --facet-line: var(--koa-line);
+  --facet-control-line: var(--koa-control-line);
+  --facet-selection: var(--koa-selection);
+  --facet-brand: var(--koa-brand-primary);
+  --facet-brand-on: var(--koa-brand-on-primary);
+  --facet-hover: var(--koa-brand-hover);
+  --facet-pressed: var(--koa-brand-pressed);
+  --facet-focus: var(--koa-focus);
+  --facet-success: var(--koa-status-success);
+  --facet-warning: var(--koa-status-warning);
+  --facet-danger: var(--koa-status-danger);
+  --facet-info: var(--koa-status-info);
+  --facet-radius: var(--koa-facet-radius);
+  --facet-control-radius: var(--koa-facet-control-radius);
+  --facet-shadow: var(--koa-facet-shadow);
+  --facet-font-ui: var(--koa-font-ui);
+  --facet-font-mono: var(--koa-font-mono);
+  --facet-content: 1280px;
+  --facet-gutter: clamp(16px, 3.5vw, 48px);
+
+  --ink: var(--facet-text);
+  --muted: var(--facet-muted);
+  --line: var(--facet-line);
+  --green: var(--facet-brand);
+  --green-strong: var(--facet-hover);
+  --green-soft: var(--facet-selection);
+  --focus: var(--facet-focus);
+  --pale: var(--facet-raised);
+  --ui-body: var(--koa-facet-body);
+  --ui-secondary: var(--koa-facet-meta);
+  --ui-control: var(--koa-facet-meta);
+  color: var(--facet-text);
+  background: var(--facet-canvas);
+  font-family: var(--facet-font-ui);
+  font-size: 100%;
+}
+
+.xkore-facet .topbar {
+  height: auto;
+  min-height: 76px;
+  padding: var(--koa-space3) max(var(--facet-gutter), calc((100% - var(--facet-content)) / 2));
+  gap: var(--koa-space4);
+  background: var(--facet-surface);
+}
+
+.xkore-facet .brand {
+  min-width: 0;
+  gap: var(--koa-space3);
+  font-family: var(--facet-font-ui);
+  font-size: 1.125rem;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+
+.xkore-facet .brand-emblem {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-height: var(--koa-target-size);
+  padding: var(--koa-space2) var(--koa-space3);
+  background: var(--koa-material-top);
+  border: 1px solid var(--facet-line);
+  border-radius: var(--facet-control-radius) var(--facet-control-radius) var(--facet-control-radius) 3px;
+}
+
+.xkore-facet .brand-emblem:hover {
+  border-color: var(--facet-brand);
+}
+
+.xkore-facet .brand-logo {
+  width: 62px;
+  height: auto;
+  max-height: none;
+}
+
+.xkore-facet .brand small {
+  font: 500 .75rem/1.35 var(--facet-font-ui);
+  margin-block-start: var(--koa-space1);
+  color: var(--facet-muted);
+  letter-spacing: .06em;
+}
+
+.xkore-facet .xkore-wordmark {
+  color: var(--facet-brand);
+  font-size: inherit;
+  font-weight: 700;
+  letter-spacing: inherit;
+}
+
+.xkore-facet .topbar nav {
+  height: auto;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--koa-space1);
+}
+
+.xkore-facet .topbar nav > :is(a, button) {
+  min-height: var(--koa-target-size);
+  padding: var(--koa-space1) var(--koa-space3);
+  border-radius: var(--facet-control-radius);
+  color: var(--facet-muted);
+  font-size: var(--koa-facet-meta);
+  font-weight: 550;
+}
+
+.xkore-facet .topbar nav > :is(a, button):hover {
+  color: var(--facet-text);
+  background: var(--facet-raised);
+}
+
+.xkore-facet .topbar nav > .active {
+  color: var(--facet-brand);
+  background: var(--facet-selection);
+  font-weight: 700;
+}
+
+.xkore-facet .topbar nav .active::after {
+  content: none;
+}
+
+.xkore-facet .language-switch,
+.xkore-facet .local-indicator {
+  flex-shrink: 0;
+  color: var(--facet-muted);
+  font-size: var(--koa-facet-meta);
+}
+
+.xkore-facet .language-switch select,
+.xkore-facet :is(.xkore-context, .current-fleet) select {
+  min-height: var(--koa-target-size);
+  border: 1px solid var(--facet-control-line);
+  border-radius: var(--facet-control-radius);
+  padding: var(--koa-space1) var(--koa-space2);
+  color: var(--facet-text);
+  background: var(--facet-surface);
+  font-size: var(--koa-facet-meta);
+}
+
+.xkore-facet .local-indicator i {
+  background: var(--facet-brand);
+}
+
+.xkore-facet .app-shell > main {
+  width: min(calc(100% - 2 * var(--facet-gutter)), var(--facet-content));
+  padding-inline: 0;
+}
+
+.xkore-facet .app-shell > main:not(.loading-screen) {
+  padding-block: var(--koa-space5) var(--koa-space6);
+}
+
+.xkore-facet .app-shell > main > h1,
+.xkore-facet .xkore-context-title h1,
+.xkore-facet .loading-screen h1 {
+  color: var(--facet-text);
+  font: 600 clamp(1.45rem, 2.3vw, var(--koa-facet-title))/1.2 var(--facet-font-ui);
+  letter-spacing: -.025em;
+}
+
+.xkore-facet .xkore-context-title {
+  gap: var(--koa-space1) var(--koa-space3);
+  margin-block: var(--koa-space4);
+}
+
+.xkore-facet .xkore-context-title p,
+.xkore-facet .xkore-reading-notice,
+.xkore-facet .loading-screen,
+.xkore-facet .app-shell > main > h1 + p {
+  color: var(--facet-muted);
+}
+
+.xkore-facet :is(.xkore-context, .current-fleet) {
+  flex-wrap: wrap;
+  min-height: 0;
+  margin-block-end: var(--koa-space4);
+  padding: var(--koa-space3) var(--koa-space4);
+  gap: var(--koa-space2) var(--koa-space5);
+  border-radius: var(--facet-radius);
+  background: var(--facet-surface);
+}
+
+.xkore-facet :is(.xkore-context, .current-fleet) > label {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+}
+
+.xkore-facet :is(.xkore-context, .current-fleet) > label > span:last-child {
+  min-width: 0;
+}
+
+.xkore-facet :is(.xkore-context, .current-fleet) :is(small, .context-end) {
+  margin-block-end: var(--koa-space1);
+  color: var(--facet-muted);
+  font-size: var(--koa-facet-meta);
+  letter-spacing: 0;
+}
+
+.xkore-facet :is(.xkore-context, .current-fleet) .context-icon {
+  color: var(--facet-brand);
+}
+
+.xkore-facet :is(.xkore-context, .current-fleet) select {
+  max-width: min(100%, 32rem);
+  min-width: 0;
+}
+
+.xkore-facet .xkore-workspace .results-panel {
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+.xkore-facet .demo-banner {
+  border-color: var(--facet-line);
+  border-radius: var(--facet-control-radius);
+  background: var(--facet-surface);
+  color: var(--facet-muted);
+  margin-block-end: var(--koa-space4);
+  font-size: var(--koa-facet-meta);
+}
+
+.xkore-facet .demo-banner :is(strong, .tiny-star) {
+  color: var(--facet-info);
+}
+
+.xkore-facet .page-footer {
+  color: var(--facet-muted);
+}
+
+.xkore-facet .button.primary {
+  min-height: var(--koa-target-size);
+  background: var(--facet-brand);
+  border-color: var(--facet-brand);
+  border-radius: var(--facet-control-radius);
+  color: var(--facet-brand-on);
+}
+
+.xkore-facet .button.primary:hover:not(:disabled) {
+  background: var(--facet-hover);
+}
+
+.xkore-facet .button.primary:active:not(:disabled) {
+  background: var(--facet-pressed);
+}
+
+.xkore-facet .app-shell :is(a, button, input, select, summary, textarea):focus-visible {
+  outline: 2px solid var(--facet-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .xkore-facet .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--koa-space2) var(--koa-space3);
+  }
+
+  .xkore-facet .topbar nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .xkore-facet .local-indicator {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .xkore-facet .brand {
+    gap: var(--koa-space2);
+    font-size: 1rem;
+  }
+
+  .xkore-facet .brand-emblem {
+    padding-inline: var(--koa-space2);
+  }
+
+  .xkore-facet .brand-logo {
+    width: 47px;
+  }
+
+  .xkore-facet .brand small {
+    letter-spacing: 0;
+  }
+
+  .xkore-facet .language-switch :is(strong, svg) {
+    display: none;
+  }
+
+  .xkore-facet .language-switch select {
+    max-width: 7rem;
+  }
+
+  .xkore-facet .app-shell > main:not(.loading-screen) {
+    padding-block-start: var(--koa-space4);
+  }
+}

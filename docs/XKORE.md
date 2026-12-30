@@ -23,6 +23,8 @@ The primary workspace does not issue the legacy reader's `/api/query`, `/api/fac
 
 The navigation session is in memory and contains choices and identities, not authentication tokens, evidence payloads or query results. Switching Kristal or ReaderPolicy invalidates history and projection; cores are revalidated against the relevant bootstrap. Resuming C1 after a language change verifies the digest and revalidates identities, rather than carrying over old filters and history. There is no persistent multicore export or storage.
 
+The Explorer uses a local Facet light theme for the shell, graph, matrix, inspector and native reader. Its visual conventions and source files are documented in the [AI architecture guide](ai/xkore/ARCHITECTURE.md#visual-identity).
+
 ## API contracts and exactness
 
 Both XKore routes require the local deployment profile and a loopback client, with ReaderPolicy and normalized graph identities enforced by the server. Native non-graph readers and historical paged MESH readers remain separate. The request and response contracts are in `contracts/xkore-constellation-*.schema.json` and `contracts/xkore-entity-*.schema.json`.
